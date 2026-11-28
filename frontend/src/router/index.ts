@@ -76,7 +76,7 @@ router.beforeEach(async to => {
 });
 
 router.afterEach(to => {
-	document.title = `${to.meta.title} | Toby's Vue Dashboard`;
+	document.title = `${to.meta.title} | Toby's Dashboard`;
 });
 
 export default router;

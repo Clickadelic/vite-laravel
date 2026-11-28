@@ -6,6 +6,7 @@ import { House, PanelLeft, User, CheckCircle2 } from '@lucide/vue';
 // Custom Element
 import SidebarLink from "@/components/SidebarLink.vue";
 import SidebarLogo from "@/components/SidebarLogo.vue";
+import ThemeToggle from "@/components/ThemeToggle.vue";
 // Functions
 const { user } = useAuth();
 const toggleSidebar = () => {
@@ -92,7 +93,7 @@ const toggleSidebar = () => {
 			</form>
 		</div>
 		<nav class="bg-emerald-800">
-			<ul class="flex gap-2">
+			<ul class="flex items-center justify-start gap-2">
 				<template v-if="user">
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/dashboard/profile/{{ user.id }}">{{ user.name }}</router-link></li>
 				</template>
@@ -100,11 +101,12 @@ const toggleSidebar = () => {
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/auth/login">Login</router-link></li>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/auth/register">Register</router-link></li>
 				</template>
+				<li><ThemeToggle /></li>
 			</ul>
 		</nav>
 	</header>
-	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 flex flex-col items-center justify-between grow transition-width duration-300">
-		<Breadcrumb class="w-full" />
+	<main class="content w-auto ml-72 mt-20 mr-6 bg-neutral-200 dark:bg-neutral-800 text-gray-800 flex flex-col items-center justify-between grow transition-width duration-300">
+		<Breadcrumb class="w-full mb-6" />
 		<router-view />
 	</main>
 </template>
