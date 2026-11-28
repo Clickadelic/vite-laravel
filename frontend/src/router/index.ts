@@ -1,13 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { createRouterLayout } from "vue-router-layout";
 import { useAuth } from "@/composables/useAuth";
-
-import IndexPage from "@/pages/dashboard/IndexPage.vue";
-import TodosIndexPage from "@/pages/dashboard/todos/IndexPage.vue";
 import HomePage from "@/pages/HomePage.vue";
-import LoginPage from "@/pages/auth/LoginPage.vue";
-import RegisterPage from "@/pages/auth/RegisterPage.vue";
-import ProfilePage from "@/pages/dashboard/profile/[id]/IndexPage.vue";
 
 declare module "vue-router" {
 	interface RouteMeta {
