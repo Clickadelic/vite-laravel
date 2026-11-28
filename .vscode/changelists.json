@@ -3,19 +3,12 @@
     {
       "name": "Default",
       "files": [
-        ".vscode/changelists.json",
-        "frontend/src/components/TodoCreator.vue",
-        "frontend/public/favicon.svg",
         "frontend/src/layouts/dashboard-layout.vue",
-        "frontend/package-lock.json",
-        "frontend/package.json",
-        "frontend/src/components/AppLogo.vue",
-        "frontend/src/pages/auth/LoginPage.vue",
-        "package-lock.json",
-        "package.json",
-        "frontend/src/components/AppHeader.vue",
-        "frontend/src/components/SidebarLink.vue",
-        "frontend/src/components/SidebarLogo.vue"
+        ".vscode/changelists.json",
+        "frontend/src/pages/dashboard/todos/IndexPage.vue",
+        "frontend/src/router/index.ts",
+        "frontend/src/pages/dashboard/profile/[id]/IndexPage.vue",
+        "frontend/src/pages/dashboard/IndexPage.vue"
       ]
     }
   ],

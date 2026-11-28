@@ -2,7 +2,7 @@
 
 import { RouterLink } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
-import { House, PanelLeft, User } from '@lucide/vue';
+import { House, PanelLeft, User, CheckCircle2 } from '@lucide/vue';
 // Custom Element
 import SidebarLink from "@/components/SidebarLink.vue";
 import SidebarLogo from "@/components/SidebarLogo.vue";
@@ -39,7 +39,7 @@ const toggleSidebar = () => {
 		<SidebarLogo />
 		<div class=" w-full min-h-full flex grow" v-if="user">
 			<nav class="w-full">
-				<ul class="m-3">
+				<ul class="m-3 space-y-1">
 					<li>
 						<SidebarLink to="/" title="Home" :collapsed="false">
 							<template #icon>
@@ -47,6 +47,16 @@ const toggleSidebar = () => {
 							</template>
 							<template #text>
 								Home
+							</template>
+						</SidebarLink>
+					</li>
+					<li>
+						<SidebarLink to="/todos" title="Todos" :collapsed="false">
+							<template #icon>
+								<CheckCircle2 class="size-4" />
+							</template>
+							<template #text>
+								Todos
 							</template>
 						</SidebarLink>
 					</li>
@@ -84,7 +94,7 @@ const toggleSidebar = () => {
 		<nav class="bg-emerald-800">
 			<ul class="flex gap-2">
 				<template v-if="user">
-					<li><router-link class="flex gap-2 text-neutral-100 hover:text-slate-300" to="/"><House class="size-4" /> Home</router-link></li>
+					<li><router-link class="flex gap-2 text-neutral-100 hover:text-slate-300" to="/"><House class="size-4 mt-1" /> Home</router-link></li>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/dashboard">Dashboard</router-link></li>
 				</template>
 				<template v-else>
@@ -94,5 +104,5 @@ const toggleSidebar = () => {
 			</ul>
 		</nav>
 	</header>
-	<main class="content w-auto ml-72 mt-18 bg-white text-gray-800 transition-width duration-300"><router-view /></main>
+	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 transition-width duration-300"><router-view /></main>
 </template>
