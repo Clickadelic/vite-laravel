@@ -1,4 +1,10 @@
 <script lang="ts">
+export default {
+	layout: "dashboard-layout"
+};
+</script>
+<script setup lang="ts">
+
 import TodoCreator from "@/components/TodoCreator.vue";
 import { ref } from "vue";
 import { v4 as uuidv4 } from "uuid";
@@ -30,10 +36,9 @@ const removeTodo = (id: string) => {
 };
 </script>
 <template>
-	<h1 class="text-2xl font-bold">Todos</h1>
-	<div class="h-full w-140">
+	<div class="w-full">
+		<h2 class="text-2xl font-bold">Todos</h2>
 		<TodoCreator @create-todo="createTodo" />
-
 		<ul v-if="todoList.length" class="flex flex-col gap-2 mt-4">
 			<li v-for="todo in todoList" :key="todo.id" class="flex items-center justify-between gap-3 p-2 border border-gray-200 rounded">
 				<input type="text" class="w-full" :class="{ 'px-1': todo.isEditing ? 'px-2' : 'px-1' }" v-if="todo.isEditing" v-model="todo.name" />

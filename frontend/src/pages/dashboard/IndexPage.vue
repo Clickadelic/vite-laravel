@@ -8,8 +8,7 @@ console.log("Dashboard Index Page");
 </script>
 
 <template>
-	<section class="grid grid-cols-4 gap-6">
-		
+	<section class="w-full grid grid-cols-4 gap-6">
 		<div class="bg-neutral-200 rounded p-4">
 			<h2>Welcome to your dashboard</h2>
 		</div>

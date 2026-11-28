@@ -51,7 +51,7 @@ const toggleSidebar = () => {
 						</SidebarLink>
 					</li>
 					<li>
-						<SidebarLink to="/todos" title="Todos" :collapsed="false">
+						<SidebarLink to="/dashboard/todos" title="Todos" :collapsed="false">
 							<template #icon>
 								<CheckCircle2 class="size-4" />
 							</template>
@@ -103,5 +103,5 @@ const toggleSidebar = () => {
 			</ul>
 		</nav>
 	</header>
-	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 transition-width duration-300"><router-view /></main>
+	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 flex flex-col items-center justify-between grow transition-width duration-300"><router-view /></main>
 </template>

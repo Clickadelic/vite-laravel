@@ -31,7 +31,7 @@ const router = createRouter({
 				{ path: "auth/register", name: "register", component: () => import("@/pages/auth/RegisterPage.vue"), meta: { title: "Registrierung", guestOnly: true } },
 				{ path: "auth/passwort-zuruecksetzen", name: "resetPassword", component: () => import("@/pages/auth/ResetPasswordPage.vue"), meta: { title: "Passwort zurücksetzen", guestOnly: true } },
 				{ path: "dashboard", name: "dashboard", component: () => import("@/pages/dashboard/IndexPage.vue"), meta: { title: "Dashboard", requiresAuth: true } },
-				{ path: "todos", name: "todos", component: () => import("@/pages/dashboard/todos/IndexPage.vue"), meta: { title: "Todos", requiresAuth: true } },
+				{ path: "dashboard/todos", name: "todos", component: () => import("@/pages/dashboard/todos/IndexPage.vue"), meta: { title: "Todos", requiresAuth: true } },
 				{ path: "dashboard/profile/:id", name: "userProfile", component: () => import("@/pages/dashboard/profile/[id]/IndexPage.vue"), meta: { title: "Profil", requiresAuth: true } }
 			]
 		}

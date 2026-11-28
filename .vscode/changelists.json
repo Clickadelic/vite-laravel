@@ -3,8 +3,11 @@
     {
       "name": "Default",
       "files": [
+        "frontend/src/layouts/dashboard-layout.vue",
+        ".vscode/changelists.json",
+        "frontend/src/pages/dashboard/todos/IndexPage.vue",
         "frontend/src/router/index.ts",
-        ".vscode/changelists.json"
+        "frontend/src/pages/dashboard/IndexPage.vue"
       ]
     }
   ],
