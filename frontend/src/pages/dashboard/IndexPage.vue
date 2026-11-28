@@ -4,7 +4,7 @@ export default {
 };
 </script>
 <script setup lang="ts">
-console.log("Dashboard Index Page");
+// console.log("Dashboard Index Page");
 </script>
 
 <template>

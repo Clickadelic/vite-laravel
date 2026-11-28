@@ -1,5 +1,5 @@
 <script setup lang="ts">
-
+import Breadcrumb from "@/components/Breadcrumbs.vue";
 import { RouterLink } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
 import { House, PanelLeft, User, CheckCircle2 } from '@lucide/vue';
@@ -103,5 +103,8 @@ const toggleSidebar = () => {
 			</ul>
 		</nav>
 	</header>
-	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 flex flex-col items-center justify-between grow transition-width duration-300"><router-view /></main>
+	<main class="content w-auto ml-72 mt-20 mr-6 bg-white text-gray-800 flex flex-col items-center justify-between grow transition-width duration-300">
+		<Breadcrumb class="w-full" />
+		<router-view />
+	</main>
 </template>
