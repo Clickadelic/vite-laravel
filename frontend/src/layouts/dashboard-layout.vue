@@ -94,8 +94,7 @@ const toggleSidebar = () => {
 		<nav class="bg-emerald-800">
 			<ul class="flex gap-2">
 				<template v-if="user">
-					<li><router-link class="flex gap-2 text-neutral-100 hover:text-slate-300" to="/"><House class="size-4 mt-1" /> Home</router-link></li>
-					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/dashboard">Dashboard</router-link></li>
+					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/dashboard/profile/{{ user.id }}">{{ user.name }}</router-link></li>
 				</template>
 				<template v-else>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/auth/login">Login</router-link></li>

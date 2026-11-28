@@ -33,11 +33,12 @@ const router = createRouter({
 			component: RouterLayout,
 			children: [
 				{ path: "", name: "home", component: HomePage, meta: { title: "Vue Todo" } },
-				{ path: "auth/login", name: "login", component: LoginPage, meta: { title: "Login", guestOnly: true } },
-				{ path: "auth/register", name: "register", component: RegisterPage, meta: { title: "Registrierung", guestOnly: true } },
-				{ path: "dashboard", name: "dashboard", component: IndexPage, meta: { title: "Dashboard", requiresAuth: true } },
-				{ path: "todos", name: "todos", component: TodosIndexPage, meta: { title: "Todos", requiresAuth: true } },
-				{ path: "dashboard/profile/:id", name: "userProfile", component: ProfilePage, meta: { title: "Profil", requiresAuth: true } }
+				{ path: "auth/login", name: "login", component: () => import("@/pages/auth/LoginPage.vue"), meta: { title: "Login", guestOnly: true } },
+				{ path: "auth/register", name: "register", component: () => import("@/pages/auth/RegisterPage.vue"), meta: { title: "Registrierung", guestOnly: true } },
+				{ path: "auth/passwort-zuruecksetzen", name: "resetPassword", component: () => import("@/pages/auth/ResetPasswordPage.vue"), meta: { title: "Passwort zurücksetzen", guestOnly: true } },
+				{ path: "dashboard", name: "dashboard", component: () => import("@/pages/dashboard/IndexPage.vue"), meta: { title: "Dashboard", requiresAuth: true } },
+				{ path: "todos", name: "todos", component: () => import("@/pages/dashboard/todos/IndexPage.vue"), meta: { title: "Todos", requiresAuth: true } },
+				{ path: "dashboard/profile/:id", name: "userProfile", component: () => import("@/pages/dashboard/profile/[id]/IndexPage.vue"), meta: { title: "Profil", requiresAuth: true } }
 			]
 		}
 	]

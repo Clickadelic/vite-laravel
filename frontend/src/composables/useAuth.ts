@@ -48,6 +48,12 @@ export function useAuth() {
     user.value = null
   }
 
+  const resetPassword = async (payload: { email: string }) => {
+    await ensureCsrfCookie()
+
+    await api.post('/password/email', payload)
+  }
+
   const fetchUser = async () => {
     try {
       const response = await api.get<User>('/user')
@@ -65,5 +71,6 @@ export function useAuth() {
     login,
     logout,
     fetchUser,
+    resetPassword,
   }
 }

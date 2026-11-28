@@ -6,7 +6,7 @@ import AppFooter from "@/components/AppFooter.vue";
 <template>
 	<div class="default-layout flex flex-col min-h-screen">
 		<AppHeader />
-		<main class="container mx-auto grow">
+		<main class="container mx-auto flex items-center justify-center grow">
 			<router-view />
 		</main>
 		<AppFooter />

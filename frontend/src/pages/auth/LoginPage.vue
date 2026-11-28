@@ -48,7 +48,7 @@ const handleLogin = async () => {
 		</form>
 
 		<p class="text-center mb-3">
-			Noch kein Account? Zur <router-link to="/auth/register" aria-label="Registrierung" title="Registrierung" class="text-emerald-800 hover:text-emerald-700">Registrierung</router-link>.
+			Noch kein Account? <router-link to="/auth/register" aria-label="Registrierung" title="Registrierung" class="text-emerald-800 hover:underline hover:text-emerald-700">Zur Registrierung</router-link>.
 		</p>
 		<p class="text-center text-sm">
 			Passwort vergessen? <router-link to="/auth/passwort-zuruecksetzen" aria-label="Passwort zurücksetzen" title="Passwort zurücksetzen" class="underline">Passwort zurücksetzen</router-link>.
