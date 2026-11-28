@@ -1,76 +1,98 @@
 <script setup lang="ts">
+
 import { RouterLink } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
-
+import { House, PanelLeft, User } from '@lucide/vue';
+// Custom Element
+import SidebarLink from "@/components/SidebarLink.vue";
+import SidebarLogo from "@/components/SidebarLogo.vue";
+// Functions
 const { user } = useAuth();
 const toggleSidebar = () => {
-	const sidebar = document.querySelector(".sidebar").classList;
-	const header = document.querySelector(".header").classList;
-	if (sidebar.contains("w-64")) {
-		sidebar.remove("w-64");
-		sidebar.add("w-16");
-	} else {
-		sidebar.remove("w-16");
-		sidebar.add("w-64");
-	}
-	if (header.contains("left-64")) {
-		header.remove("left-64");
-		header.add("left-16");
-	} else {
-		header.remove("left-16");
-		header.add("left-64");
-	}
+    const logo = document.querySelector(".logo-text");
+    const sidebar = document.querySelector(".sidebar");
+    const header = document.querySelector(".header");
+    const content = document.querySelector(".content");
+	const navItems = document.querySelectorAll(".sidebar-nav-item-text");
+    const collapsed = sidebar?.classList.contains("w-64");
+
+    sidebar?.classList.toggle("w-64", !collapsed);
+    sidebar?.classList.toggle("w-16", collapsed);
+
+    header?.classList.toggle("left-64", !collapsed);
+    header?.classList.toggle("left-16", collapsed);
+
+    logo?.classList.toggle("inline-flex", !collapsed);
+    logo?.classList.toggle("hidden", collapsed);
+	navItems.forEach(item => {
+		item.classList.toggle("hidden", collapsed);
+		item.classList.toggle("inline-flex", !collapsed);
+	});
+
+    content?.classList.toggle("ml-72", !collapsed);
+    content?.classList.toggle("ml-24", collapsed);
 };
+
 </script>
 <template>
-	<aside class="sidebar fixed top-0 left-0 bg-emerald-800 min-h-screen w-64 transition-width duration-300">
-		<h1 class="my-3 text-center font-bold"><RouterLink to="/" class="text-white hover:text-neutral-300" title="Vue Todo" aria-label="Vue Todo">Vue Todo</RouterLink></h1>
-		<div class="absolute bottom-0 left-0 w-full h-24" v-if="user">
+	<aside class="sidebar flex flex-col items-center justify-start fixed top-0 left-0 bg-emerald-800 min-h-screen w-64 transition-width duration-300">
+		<SidebarLogo />
+		<div class=" w-full min-h-full flex grow" v-if="user">
+			<nav class="w-full">
+				<ul class="m-3">
+					<li>
+						<SidebarLink to="/" title="Home" :collapsed="false">
+							<template #icon>
+								<House class="size-4" />
+							</template>
+							<template #text>
+								Home
+							</template>
+						</SidebarLink>
+					</li>
+				</ul>
+			</nav>
+		</div>
+		<div class="w-full" v-if="user">
 			<nav>
 				<ul>
 					<li>
-						<RouterLink to="/dashboard/profile/{{ user.id }}" class="block p-2 text-white hover:bg-neutral-300">{{ user.name }}</RouterLink>
+						<li>
+						<SidebarLink to="/dashboard/profile/{{ user.id }}" title="Profile" :collapsed="false">
+							<template #icon>
+								<User class="size-4" />
+							</template>
+							<template #text>
+								{{ user.name }}
+							</template>
+						</SidebarLink>
+					</li>
 					</li>
 				</ul>
 			</nav>
 		</div>
 	</aside>
-	<header class="header fixed w-full top-0 h-16 left-64 p-2 bg-emerald-800 flex justify-between items-center gap-3 transition-width duration-300">
+	<header class="header fixed pr-5 top-0 left-64 right-0 p-2 bg-emerald-800 flex justify-between items-center gap-3 transition-all duration-300">
 		<div class="flex justify-between items-center gap-3">
-			<button class="bg-white rounded p-2 cursor-pointer size-8" @click="toggleSidebar">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 16 16"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					class="lucide lucide-list-indent-decrease"
-				>
-					<path d="M21 5H11" />
-					<path d="M21 12H11" />
-					<path d="M21 19H11" />
-					<path d="m7 8-4 4 4 4" />
-				</svg>
+			<button class="rounded p-1 cursor-pointer bg-emerald-700 size-8" @click="toggleSidebar">
+				<PanelLeft class="size-6 text-white" />
 			</button>
-			<form><input type="text" name="search" class="bg-white rounded px-3 py-1 w-96 border border-gray-300" placeholder="Search" /></form>
+			<form>
+				<input type="text" name="search" class="bg-white rounded px-3 py-1 w-96 border border-gray-300" placeholder="Search" />
+			</form>
 		</div>
 		<nav class="bg-emerald-800">
-			<ul>
-				<li><RouterLink class="text-neutral-100" to="/">Home</RouterLink></li>
+			<ul class="flex gap-2">
 				<template v-if="user">
+					<li><router-link class="flex gap-2 text-neutral-100 hover:text-slate-300" to="/"><House class="size-4" /> Home</router-link></li>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/dashboard">Dashboard</router-link></li>
 				</template>
 				<template v-else>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/auth/login">Login</router-link></li>
 					<li><router-link class="text-neutral-100 hover:text-slate-300" to="/auth/register">Register</router-link></li>
 				</template>
-				<li><RouterLink class="text-neutral-100" to="/">Dashboard</RouterLink></li>
 			</ul>
 		</nav>
 	</header>
-	<main class="w-auto ml-72 mt-24 bg-white text-gray-800"><router-view /></main>
+	<main class="content w-auto ml-72 mt-18 bg-white text-gray-800 transition-width duration-300"><router-view /></main>
 </template>

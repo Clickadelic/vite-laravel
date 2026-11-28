@@ -1,0 +1,23 @@
+{
+  "changelists": [
+    {
+      "name": "Default",
+      "files": [
+        ".vscode/changelists.json",
+        "frontend/src/components/TodoCreator.vue",
+        "frontend/public/favicon.svg",
+        "frontend/src/layouts/dashboard-layout.vue",
+        "frontend/package-lock.json",
+        "frontend/package.json",
+        "frontend/src/components/AppLogo.vue",
+        "frontend/src/pages/auth/LoginPage.vue",
+        "package-lock.json",
+        "package.json",
+        "frontend/src/components/AppHeader.vue",
+        "frontend/src/components/SidebarLink.vue",
+        "frontend/src/components/SidebarLogo.vue"
+      ]
+    }
+  ],
+  "active": "Default"
+}

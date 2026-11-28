@@ -37,11 +37,11 @@ const handleLogin = async () => {
 
 <template>
 	<section class="w-full">
-		<p v-if="errorMessage" class="error">{{ errorMessage }}</p>
 
 		<form @submit.prevent="handleLogin" class="flex flex-col gap-3 mb-3">
 			<h2 class="text-center text-2xl font-medium mb-1">Login</h2>
 			<h3 class="text-center text-xl text-gray-500 mb-3">Willkommen zurück</h3>
+			<div v-if="errorMessage" class="bg-rose-100 border border-rose-400 text-rose-700 px-4 py-3 rounded relative"><p class="error">{{ errorMessage }}</p></div>
 			<input v-model="loginForm.email" class="p-2 border border-gray-300 rounded-lg" type="email" placeholder="Email" required />
 			<input v-model="loginForm.password" class="p-2 border border-gray-300 rounded" type="password" placeholder="Password" required />
 			<button type="submit" :disabled="loading" class="bg-emerald-800 hover:bg-emerald-700 text-white hover:cursor-pointer border-gray-300 border px-3 py-2 rounded">Login</button>
