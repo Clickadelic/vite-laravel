@@ -28,15 +28,15 @@ const breadcrumbs = computed(() => {
 	<nav aria-label="Breadcrumb">
 		<ol class="flex items-center gap-2 text-sm text-muted-foreground">
 			<li>
-				<RouterLink to="/" class="hover:text-foreground">
+				<RouterLink to="/" class="text-foreground">
 					<House class="size-4" />
 				</RouterLink>
 			</li>
 
 			<li v-for="(item, index) in breadcrumbs" :key="item.path" class="flex items-center gap-2">
-				<ChevronRight class="size-4 shrink-0" />
+				<ChevronRight class="size-4 shrink-0 text-foreground" />
 
-				<RouterLink v-if="index !== breadcrumbs.length - 1" :to="item.path" class="hover:text-foreground">
+				<RouterLink v-if="index !== breadcrumbs.length - 1" :to="item.path" class="text-foreground">
 					{{ item.label }}
 				</RouterLink>
 

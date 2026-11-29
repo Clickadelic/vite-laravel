@@ -11,7 +11,7 @@ const { user } = useAuth();
 				Bitte <router-link to="/auth/login" class="text-emerald-800 hover:underline hover:text-emerald-700" title="Login">logge Dich ein</router-link>
 				oder <router-link to="/auth/register" title="Registrierung" class="text-emerald-800 hover:underline hover:text-emerald-700">registriere Dich</router-link>.
 			</p>
-			<p v-else class="text-2xl my-8">
+			<p v-else class="text-2xl my-8 text-foreground">
 				Willkommen zurück, <strong>{{ user.name }}</strong>.
 			</p>
 		</div>
